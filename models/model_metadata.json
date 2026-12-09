@@ -1,0 +1,158 @@
+{
+  "dataset": "Indonesia Political Hoax Dataset",
+  "doi": "10.17632/mzx5rd397v.1",
+  "license": "CC BY 4.0",
+  "domain": "political news",
+  "label_mapping": {
+    "0": "fakta/non-hoaks",
+    "1": "hoaks"
+  },
+  "created_at_utc": "2026-12-09T10:01:27.996112+00:00",
+  "python": "3.12.15",
+  "pandas": "3.1.2",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.9.1",
+  "preprocessing": {
+    "sastrawi_version": "1.0.1",
+    "stemming_mode": "Sastrawi Stemmer with set-backed dictionary and cached word stems",
+    "root_dictionary_words": 29933,
+    "negations_protected": [
+      "belum",
+      "bukan",
+      "jangan",
+      "kurang",
+      "tak",
+      "tanpa",
+      "tiada",
+      "tidak"
+    ],
+    "numeric_tokens_preserved": true,
+    "normalization_entries": 19
+  },
+  "excluded_empty_after_preprocessing": 3,
+  "split_sizes": {
+    "train": {
+      "documents": 14390,
+      "labels": {
+        "0": 6772,
+        "1": 7618
+      }
+    },
+    "validation": {
+      "documents": 1459,
+      "labels": {
+        "0": 698,
+        "1": 761
+      }
+    },
+    "test": {
+      "documents": 1474,
+      "labels": {
+        "0": 686,
+        "1": 788
+      }
+    }
+  },
+  "cross_validation": [
+    {
+      "model": "Naive Bayes",
+      "accuracy_mean": 0.9291174426685199,
+      "accuracy_std": 0.0039996054319740276,
+      "precision_macro_mean": 0.9286992981201371,
+      "precision_macro_std": 0.004083003332248494,
+      "recall_macro_mean": 0.9292729762017446,
+      "recall_macro_std": 0.0038174134730801813,
+      "f1_macro_mean": 0.9289251663836426,
+      "f1_macro_std": 0.003985456753790282,
+      "fit_time_mean_seconds": 2.921894598007202
+    },
+    {
+      "model": "LinearSVC",
+      "accuracy_mean": 0.9748436414176511,
+      "accuracy_std": 0.0029950468296747698,
+      "precision_macro_mean": 0.9750216199113939,
+      "precision_macro_std": 0.003003028345638584,
+      "recall_macro_mean": 0.9745022596807956,
+      "recall_macro_std": 0.0030117162971361588,
+      "f1_macro_mean": 0.9747430306338478,
+      "f1_macro_std": 0.0030074869551795793,
+      "fit_time_mean_seconds": 3.0292678356170653
+    }
+  ],
+  "validation_metrics": [
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.8848526387936944,
+      "precision_macro": 0.8898846537693843,
+      "recall_macro": 0.882443361735614,
+      "f1_macro": 0.8838283302810733
+    },
+    {
+      "model": "LinearSVC",
+      "accuracy": 0.9664153529814942,
+      "precision_macro": 0.967691603561621,
+      "recall_macro": 0.9655520371702142,
+      "f1_macro": 0.9662870694399318
+    }
+  ],
+  "test_metrics": [
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.8582089552238806,
+      "precision_macro": 0.865706434570655,
+      "recall_macro": 0.8530453152979829,
+      "f1_macro": 0.8556301775134064
+    },
+    {
+      "model": "LinearSVC",
+      "accuracy": 0.9782903663500678,
+      "precision_macro": 0.9799140049140049,
+      "recall_macro": 0.9769594204614406,
+      "f1_macro": 0.9781254115861859
+    }
+  ],
+  "test_confusion_matrices_labels_0_1": {
+    "Naive Bayes": [
+      [
+        534,
+        152
+      ],
+      [
+        57,
+        731
+      ]
+    ],
+    "LinearSVC": [
+      [
+        657,
+        29
+      ],
+      [
+        3,
+        785
+      ]
+    ]
+  },
+  "test_error_counts": {
+    "LinearSVC": {
+      "false_negative": 3,
+      "false_positive": 29
+    },
+    "Naive Bayes": {
+      "false_negative": 57,
+      "false_positive": 152
+    }
+  },
+  "selected_model_by_cv_macro_f1": "LinearSVC",
+  "notes": [
+    "Model selection uses grouped 5-fold cross-validation on training data only.",
+    "Validation is used for secondary reporting; final pipelines are refit on train + validation.",
+    "The test set is used only for final evaluation.",
+    "Exact and detected near-duplicate clusters are kept within a single split; near-duplicate detection is heuristic.",
+    "The dataset contains political news only and does not establish generalization to all Indonesian news.",
+    "The dataset has only cleaned text and label columns; source-level holdout cannot be performed.",
+    "Text includes fact-checking and publisher cues; possible source/style shortcut learning remains a limitation.",
+    "Metrics describe this dataset and split, not real-world truth verification capability."
+  ],
+  "elapsed_seconds": 69.18
+}

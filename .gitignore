@@ -1,0 +1,55 @@
+# Secrets, local configuration, and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+.DS_Store
+Thumbs.db
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Raw/processed data are downloaded/generated locally and are not committed
+/data/raw/*
+!/data/raw/README.md
+/data/processed/
+
+# Generated reports and local diagnostics may contain row-level text or paths
+/reports/
+*.log
+*.zip
+
+# Keep only the selected, documented model artifact and metadata
+/models/*
+!/models/
+!/models/README.md
+!/models/best_model_pipeline.joblib
+!/models/model_metadata.json
+*.joblib
+!models/best_model_pipeline.joblib
+
+# Keep the reproducible project notebook
+/notebooks/*
+!/notebooks/
+!/notebooks/Project_Akhir_Deteksi_Hoaks_BRIN.ipynb
+
+# Keep only aggregate figures used in the documentation
+/figures/*
+!/figures/
+!/figures/confusion_matrix_linearsvc.png
+!/figures/model_comparison_cv_f1.png
+!/figures/model_comparison_test_f1.png
+!/figures/cue_ablation_test_f1.png
+!/figures/train_text_length.png

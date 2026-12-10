@@ -9,9 +9,10 @@ Klasifikasi biner teks berita politik berbahasa Indonesia ke label fakta/non-hoa
 1. Baca tiga CSV sumber dan periksa skema `cleaned`/`label`, missing values, tipe data, dan distribusi label.
 2. Normalisasi teks menggunakan Unicode NFKC, case-folding, dan whitespace normalization.
 3. Hapus duplikasi persis; jika teks identik memiliki label konflik, proses persiapan berhenti.
-4. Cari kandidat near-duplicate menggunakan TF-IDF character n-gram 3–5, maksimum 150.000 fitur, cosine similarity ≥ 0,95, dan 10 tetangga terdekat.
-5. Gabungkan kandidat berlabel sama ke grup dan tempatkan grup pada split sumber paling awal (train, lalu validation, lalu test).
-6. Simpan data hasil persiapan ke `data/processed/`; data hasil generasi tidak disimpan di Git.
+4. Cari kandidat near-duplicate menggunakan TF-IDF character n-gram 3–5, maksimum 150.000 fitur, cosine similarity ≥ 0,95, dan 10 tetangga terdekat. Detector menyimpan CSV dengan skema tetap dan manifest berisi fingerprint dataset serta hash laporan.
+5. Sebelum pengelompokan, persiapan data memverifikasi keberadaan, versi skema/algoritma, fingerprint dataset, hash laporan, indeks dokumen, label, split sumber, dan cuplikan teks. Laporan atau manifest yang hilang, kedaluwarsa, atau tidak valid menyebabkan proses berhenti. CSV header-only dengan nol kandidat merupakan hasil valid.
+6. Gabungkan kandidat berlabel sama ke grup dan tempatkan grup pada split sumber paling awal (train, lalu validation, lalu test).
+7. Simpan data hasil persiapan ke `data/processed/`; data hasil generasi tidak disimpan di Git.
 
 ## Preprocessing
 

@@ -24,8 +24,8 @@ LinearSVC dipilih berdasarkan macro-F1 cross-validation pada training split. Pad
 ## Pipeline
 
 1. Audit skema, missing values, label, dan duplikasi persis.
-2. Deteksi kandidat near-duplicate menggunakan TF-IDF character n-gram dan cosine similarity.
-3. Pengelompokan kandidat dan pembagian data agar grup near-duplicate yang terdeteksi tidak tersebar antar-split.
+2. Deteksi kandidat near-duplicate menggunakan TF-IDF character n-gram dan cosine similarity. Hasilnya disimpan sebagai CSV beserta manifest yang mengikat laporan ke isi, urutan, label, dan split dataset yang dinormalisasi.
+3. Pengelompokan kandidat dan pembagian data. Persiapan data menolak laporan atau manifest yang hilang, kedaluwarsa, berubah, atau tidak sesuai skema; laporan tanpa kandidat tetap valid jika memiliki header dan manifest yang cocok.
 4. Preprocessing: Unicode NFKC, case-folding, penghapusan URL/email/HTML, tokenisasi, normalisasi singkatan, stopword removal dengan perlindungan negasi, stemming Sastrawi, dan pelestarian angka.
 5. TF-IDF unigram/bigram.
 6. Perbandingan Multinomial Naive Bayes dan LinearSVC.
@@ -70,7 +70,7 @@ python demo/hoax_demo.py --text "Teks berita yang ingin diuji"
 
 ## Struktur repository
 
-- `src/`: preprocessing dan transformasi cue-ablation.
+- `src/`: preprocessing, transformasi cue-ablation, serta validasi fingerprint dan laporan near-duplicate.
 - `scripts/`: audit dataset, near-duplicate detection, persiapan data, training/evaluasi, dan cue-ablation.
 - `tests/`: unit dan integration tests.
 - `notebooks/`: notebook utama yang dapat dijalankan ulang setelah dataset tersedia.

@@ -44,6 +44,7 @@ __pycache__/
 /notebooks/*
 !/notebooks/
 !/notebooks/Project_Akhir_Deteksi_Hoaks_BRIN.ipynb
+!/notebooks/IndoBERT.ipynb
 
 # Keep only aggregate figures used in the documentation
 /figures/*

@@ -1,6 +1,6 @@
 # Deteksi Hoaks Berita Politik Indonesia
 
-Proyek akhir mata kuliah **Text Mining dan Natural Language Processing**. Proyek ini membandingkan Multinomial Naive Bayes dan LinearSVC untuk klasifikasi biner teks berita politik berbahasa Indonesia menggunakan preprocessing Sastrawi dan fitur TF-IDF. Eksperimen cue-ablation tambahan mengukur sensitivitas model terhadap kelompok petunjuk leksikal.
+Proyek akhir mata kuliah **Text Mining dan Natural Language Processing**. Proyek ini membandingkan Multinomial Naive Bayes dan LinearSVC untuk klasifikasi biner teks berita politik berbahasa Indonesia menggunakan preprocessing Sastrawi dan fitur TF-IDF. Eksperimen lanjutan melatih sebagian parameter IndoBERT dan membandingkannya pada data uji yang sama. Eksperimen cue-ablation tambahan mengukur sensitivitas model terhadap kelompok petunjuk leksikal.
 
 > **Batas penggunaan:** model memperkirakan label yang terdapat pada dataset. Model ini bukan alat verifikasi fakta dan tidak boleh menjadi dasar tunggal untuk menyatakan suatu berita benar atau hoaks.
 
@@ -62,7 +62,13 @@ python -m unittest discover -s tests -v
 
 Notebook utama tersedia di [`notebooks/Project_Akhir_Deteksi_Hoaks_BRIN.ipynb`](notebooks/Project_Akhir_Deteksi_Hoaks_BRIN.ipynb). Buka notebook setelah dataset diunduh dan dependensi dipasang; notebook menggunakan interpreter kernel aktif dan tidak memasang paket secara otomatis.
 
-Demo lokal dapat dijalankan tanpa dataset mentah karena model terbaik disertakan:
+### Eksperimen IndoBERT
+
+Setelah eksperimen klasik menghasilkan `data/processed/dataset_preprocessed_sastrawi.csv` dan `reports/test_metrics.csv`, pasang [dependensi IndoBERT](requirements-indobert.txt) dalam lingkungan Python 3.12 terpisah yang juga memiliki dependensi utama. Pelatihan diuji pada CPU dengan PyTorch 2.15.0+cpu dari indeks resmi PyTorch. Jalankan [notebook IndoBERT](notebooks/IndoBERT.ipynb) dari kernel baru. Pemuatan awal mengunduh sekitar 498 MB bobot pralatih dari Hugging Face. Eksperimen CPU memerlukan sekitar 30 menit pada Ryzen 5 5600. Jika memakai nbconvert, beri waktu minimal satu jam per sel.
+
+Notebook memeriksa checksum data dan menyimpan metrik serta parameter yang dilatih di `reports/indobert/`. Reproduksi dimulai dari bobot pralatih dan mempertahankan pembagian data eksperimen klasik. Lihat [metode dan hasil](docs/INDOBERT.md).
+
+Demo lokal dapat dijalankan tanpa dataset mentah menggunakan model LinearSVC yang disertakan:
 
 ```bash
 python demo/hoax_demo.py --text "Teks berita yang ingin diuji"
@@ -73,8 +79,8 @@ python demo/hoax_demo.py --text "Teks berita yang ingin diuji"
 - `src/`: preprocessing, transformasi cue-ablation, serta validasi fingerprint dan laporan near-duplicate.
 - `scripts/`: audit dataset, near-duplicate detection, persiapan data, training/evaluasi, dan cue-ablation.
 - `tests/`: unit dan integration tests.
-- `notebooks/`: notebook utama yang dapat dijalankan ulang setelah dataset tersedia.
-- `models/`: model terbaik dan metadata eksperimen.
+- `notebooks/`: notebook eksperimen klasik dan IndoBERT.
+- `models/`: model LinearSVC dan metadata eksperimen klasik.
 - `demo/`: demo CLI lokal.
 - `docs/`: metodologi, dataset, hasil, keterbatasan, referensi, dan informasi lisensi.
 - `figures/`: visualisasi agregat hasil eksperimen.

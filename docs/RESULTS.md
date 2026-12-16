@@ -46,3 +46,7 @@ Penghapusan metadata editorial memotong teks mulai marker `referensi`, `sumber`,
 - Metadata editorial merupakan kelompok cue yang paling berpengaruh pada eksperimen penghapusan ini.
 - Tidak ada varian yang membuktikan hubungan kausal atau mengukur kemampuan verifikasi fakta.
 - Seluruh angka harus dibaca bersama [keterbatasan studi](LIMITATIONS.md), terutama ketiadaan metadata sumber dan perbedaan panjang teks antar-label.
+
+## IndoBERT
+
+Perbandingan tiga model, matriks kesalahan, dan batas interpretasi tersedia di [hasil IndoBERT](INDOBERT.md).

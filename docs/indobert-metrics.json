@@ -1,0 +1,62 @@
+{
+  "model": "indobenchmark/indobert-base-p1",
+  "config": "c2cd0b51ddce6580eb35263b39b0a1e5fb0a39e2",
+  "weights": "586591854cf699c0458277be22d0749c7476e3eb",
+  "sha256": "7ab790f1b029e78a13498b1a50702f0066c27e85769daa31ba385d9d9daae092",
+  "dataset": "a734d20bb437bec3e35a5568d02346f61e7895cf67a46e21afef5f99aadd7bc3",
+  "seed": 42,
+  "length": 96,
+  "epoch": 2,
+  "validation": [
+    {
+      "accuracy": 0.9924605894448252,
+      "precision_macro": 0.9923686102401771,
+      "recall_macro": 0.9925354589233741,
+      "f1_macro": 0.9924478172832001,
+      "matrix": [
+        [
+          694,
+          4
+        ],
+        [
+          7,
+          754
+        ]
+      ]
+    },
+    {
+      "accuracy": 0.9931459904043866,
+      "precision_macro": 0.9929620516987763,
+      "recall_macro": 0.9933703956112641,
+      "f1_macro": 0.9931362365312166,
+      "matrix": [
+        [
+          697,
+          1
+        ],
+        [
+          9,
+          752
+        ]
+      ]
+    }
+  ],
+  "test": {
+    "accuracy": 0.9830393487109905,
+    "precision_macro": 0.9826349959826748,
+    "recall_macro": 0.9833822941794557,
+    "f1_macro": 0.982971561815079,
+    "matrix": [
+      [
+        678,
+        8
+      ],
+      [
+        17,
+        771
+      ]
+    ]
+  },
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.3"
+}

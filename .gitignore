@@ -34,7 +34,6 @@ __pycache__/
 /models/*
 !/models/
 !/models/best_model_pipeline.joblib
-!/models/model_metadata.json
 *.joblib
 !models/best_model_pipeline.joblib
 

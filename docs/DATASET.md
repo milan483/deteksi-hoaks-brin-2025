@@ -4,7 +4,7 @@
 
 Hidayati, N. N., Santosa, A., dan Shaleha, S. (2025), *Indonesia Political Hoax Dataset*, Version 1, Mendeley Data, DOI [10.17632/mzx5rd397v.1](https://doi.org/10.17632/mzx5rd397v.1). Halaman penerbit menjelaskan bahwa data mencakup artikel berita politik terpilih dari dataset Kaggle dan data tambahan dari platform berita daring; dataset dibagi menjadi kelompok hoaks dan non-hoaks. Halaman tersebut mencantumkan lisensi CC BY 4.0.
 
-Dataset terkait yang ditautkan oleh Mendeley: [Indonesian Fact and Hoax Political News](https://www.kaggle.com/datasets/linkgish/indonesian-fact-and-hoax-political-news). Data mentah tidak diunggah ke repository ini. Unduh versi yang sama dan ikuti petunjuk di [`data/raw/README.md`](../data/raw/README.md).
+Dataset terkait yang ditautkan oleh Mendeley: [Indonesian Fact and Hoax Political News](https://www.kaggle.com/datasets/linkgish/indonesian-fact-and-hoax-political-news). Data mentah tidak diunggah ke repository ini. Unduh versi yang sama dan ikuti petunjuk di [bagian Dataset di README](../README.md#dataset).
 
 ## Label
 

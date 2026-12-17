@@ -6,7 +6,13 @@ Proyek akhir mata kuliah **Text Mining dan Natural Language Processing**. Proyek
 
 ## Dataset
 
-Dataset yang digunakan adalah [Indonesia Political Hoax Dataset, Mendeley Data Version 1](https://data.mendeley.com/datasets/mzx5rd397v/1), DOI [10.17632/mzx5rd397v.1](https://doi.org/10.17632/mzx5rd397v.1), dengan lisensi **CC BY 4.0** sebagaimana dicantumkan penerbit. Dataset berisi teks berita politik dan label hoaks/non-hoaks. CSV mentah tidak disertakan di repository; lihat [`data/raw/README.md`](data/raw/README.md) untuk tautan, atribusi, dan tata letak berkas.
+Dataset yang digunakan adalah [Indonesia Political Hoax Dataset, Mendeley Data Version 1](https://data.mendeley.com/datasets/mzx5rd397v/1), DOI [10.17632/mzx5rd397v.1](https://doi.org/10.17632/mzx5rd397v.1), dengan lisensi **CC BY 4.0** sebagaimana dicantumkan penerbit. Dataset berisi teks berita politik dan label hoaks/non-hoaks. Gunakan tiga CSV asli dan letakkan di direktori `data/raw/Indonesia Political Hoax Dataset/`.
+
+- `combined_train.csv`
+- `combined_val.csv`
+- `combined_test.csv`
+
+Pertahankan atribusi kepada Hidayati, Santosa, dan Shaleha (2025). CSV mentah dan data olahan disimpan secara lokal.
 
 Project Idea Canvas awal merencanakan klasifikasi judul berita dari beberapa portal, sedangkan implementasi yang terdokumentasi di repository ini menggunakan teks artikel dari dataset Mendeley. Perubahan ruang lingkup tersebut dicatat agar metodologi dan hasil tidak disalahartikan sebagai eksperimen atas dataset judul berita awal.
 
@@ -44,7 +50,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Unduh dataset sesuai [`data/raw/README.md`](data/raw/README.md), lalu jalankan seluruh pipeline dari root repository:
+Siapkan dataset sesuai [petunjuk di atas](#dataset), lalu jalankan perintah berikut dari direktori utama repositori.
 
 ```bash
 python scripts/audit_dataset.py
@@ -68,13 +74,17 @@ Setelah eksperimen klasik menghasilkan `data/processed/dataset_preprocessed_sast
 
 Notebook memeriksa checksum data dan menyimpan metrik serta parameter yang dilatih di `reports/indobert/`. Reproduksi dimulai dari bobot pralatih dan mempertahankan pembagian data eksperimen klasik. Lihat [metode dan hasil](docs/INDOBERT.md).
 
-Demo lokal dapat dijalankan tanpa dataset mentah menggunakan model LinearSVC yang disertakan:
+## Demo
+
+Demo lokal menggunakan pipeline LinearSVC di `models/best_model_pipeline.joblib`. Setelah memasang dependensi utama, jalankan perintah berikut.
 
 ```bash
 python demo/hoax_demo.py --text "Teks berita yang ingin diuji"
 ```
 
-## Struktur repository
+Tanpa `--text`, demo meminta masukan secara interaktif. Input diproses secara lokal. Keluaran berupa label prediksi dataset. Gunakan artefak joblib hanya dari sumber tepercaya. Versi perangkat lunak dan konfigurasi model tercatat di [metadata model](models/model_metadata.json).
+
+## Struktur repositori
 
 - `src/`: preprocessing, transformasi cue-ablation, serta validasi fingerprint dan laporan near-duplicate.
 - `scripts/`: audit dataset, near-duplicate detection, persiapan data, training/evaluasi, dan cue-ablation.
@@ -82,18 +92,10 @@ python demo/hoax_demo.py --text "Teks berita yang ingin diuji"
 - `notebooks/`: notebook eksperimen klasik dan IndoBERT.
 - `models/`: model LinearSVC dan metadata eksperimen klasik.
 - `demo/`: demo CLI lokal.
-- `docs/`: metodologi, dataset, hasil, keterbatasan, referensi, dan informasi lisensi.
-- `figures/`: visualisasi agregat hasil eksperimen.
+- `docs/`: metodologi, dataset, hasil, keterbatasan, dan referensi.
 
-## Batasan utama
-
-- Dataset hanya mencakup berita politik Indonesia; hasil tidak membuktikan generalisasi ke semua berita atau topik.
-- Dataset tidak menyediakan metadata sumber/penerbit per artikel, sehingga source-held-out evaluation tidak dapat dilakukan.
-- Panjang teks berbeda antar-label dan dapat menjadi petunjuk yang dipelajari model.
-- Kandidat near-duplicate diperoleh secara heuristik; hasilnya bukan jaminan tidak ada kemiripan tersisa.
-- Daftar kandidat alias publisher disusun dari training split penuh sebelum cross-validation. Aktivasi alias dilakukan per fold, tetapi CV untuk varian publisher dan seluruh cue bersifat eksploratif, bukan estimasi nested yang sepenuhnya fold-independent.
-- Lihat [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) sebelum menafsirkan metrik.
+Baca [keterbatasan studi](docs/RESULTS.md#keterbatasan-studi) saat menafsirkan metrik.
 
 ## Referensi dan lisensi
 
-Daftar referensi ada di [`docs/REFERENCES.md`](docs/REFERENCES.md). Lisensi dataset dan status lisensi kode proyek dibedakan di [`docs/LICENSING.md`](docs/LICENSING.md). Repository ini belum menetapkan lisensi terpisah untuk kode proyek.
+Daftar referensi ada di [`docs/REFERENCES.md`](docs/REFERENCES.md). Lisensi CC BY 4.0 berlaku untuk dataset. Repositori ini belum menetapkan lisensi untuk kode atau artefak model. Hubungi pemilik proyek jika penggunaan ulang memerlukan izin.

@@ -23,7 +23,6 @@ __pycache__/
 
 # Raw/processed data are downloaded/generated locally and are not committed
 /data/raw/*
-!/data/raw/README.md
 /data/processed/
 
 # Generated reports and local diagnostics may contain row-level text or paths
@@ -34,7 +33,6 @@ __pycache__/
 # Keep only the selected, documented model artifact and metadata
 /models/*
 !/models/
-!/models/README.md
 !/models/best_model_pipeline.joblib
 !/models/model_metadata.json
 *.joblib
@@ -46,11 +44,5 @@ __pycache__/
 !/notebooks/Project_Akhir_Deteksi_Hoaks_BRIN.ipynb
 !/notebooks/IndoBERT.ipynb
 
-# Keep only aggregate figures used in the documentation
-/figures/*
-!/figures/
-!/figures/confusion_matrix_linearsvc.png
-!/figures/model_comparison_cv_f1.png
-!/figures/model_comparison_test_f1.png
-!/figures/cue_ablation_test_f1.png
-!/figures/train_text_length.png
+# Generated experiment figures
+/figures/
